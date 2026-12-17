@@ -1,0 +1,9 @@
+langgraph
+langchain
+langchain-openai
+tavily-python
+yfinance
+fastapi
+uvicorn
+python-dotenv
+pydantic

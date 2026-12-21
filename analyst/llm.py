@@ -8,9 +8,14 @@ class LLMService:
         self.model_id = MODEL_ID
 
 
-    def generate(self, prompt:str) -> str:
+    def generate(self, prompt:str, system_prompt) -> str:
             response = self.client.converse(
                 modelId = self.model_id,
+                system=[
+                     {
+                    "text": system_prompt
+                     }
+                     ],
                 messages = [
                     {
                         "role": "user",

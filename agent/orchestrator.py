@@ -14,7 +14,7 @@ Rules:
 4. Only include tasks that find information. Never include tasks such as synthesize, summarize, compare findings or write a report.
 5. Tasks must not overlap with each other.
 6. Keep any country, time period or industry mentioned in the user's query.
-
+7. If the query is a greeting, small talk or not a researchable topic, return exactly [].
 Example:
 Query: Research the future of Generative AI in healthcare in India.
 Output: [

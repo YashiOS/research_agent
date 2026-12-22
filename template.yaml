@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Research Agent API (FastAPI on Lambda)
+
+Parameters:
+  TavilyApiKey:
+    Type: String
+    NoEcho: true
+  BedrockModelId:
+    Type: String
+  BedrockRegion:
+    Type: String
+
+Resources:
+  ResearchApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: run.sh
+      Runtime: python3.15
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 120
+      Layers:
+        - !Sub arn:aws:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerX86:30
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_READINESS_CHECK_PATH: /health
+          PORT: "8000"
+          TAVILY_API_KEY: !Ref TavilyApiKey
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          BEDROCK_REGION: !Ref BedrockRegion
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: ["*"]
+          AllowMethods: [GET, POST]
+          AllowHeaders: [content-type]
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt ResearchApiUrl.FunctionUrl

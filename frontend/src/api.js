@@ -25,7 +25,7 @@ export async function runResearch(query, signal) {
     });
   } catch (err) {
     if (err.name === "AbortError") throw err;
-    throw new Error("Can't reach the research server. Is FastAPI running on port 8000?");
+    throw new Error("Can't reach the research server. Check your connection and try again.");
   }
 
   let data = null;

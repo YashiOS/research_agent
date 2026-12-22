@@ -3,6 +3,7 @@ from graph.state import ResearchState
 from agent.orchestrator import planner_node
 from agent.researcher import research_node
 from agent.validator import validator_node
+from agent.writer import writer_node
 
 def build_graph():
     graph = StateGraph(ResearchState)
@@ -10,10 +11,13 @@ def build_graph():
     graph.add_node("planner", planner_node)
     graph.add_node("researcher", research_node)
     graph.add_node("validator", validator_node)
+    graph.add_node("writer", writer_node)
+
     graph.add_edge(START, "planner")
     graph.add_edge("planner", "researcher")
     graph.add_edge("researcher", "validator")
-    graph.add_edge("validator", END)
+    graph.add_edge("validator", "writer")
+    graph.add_edge("writer", END)
 
     return graph.compile()
 
@@ -35,4 +39,7 @@ if __name__ == "__main__":
     for item in result["research_results"]:
         if item not in result["verified_sources"]:
             print("-", item["title"])
+
+    print("\n===== REPORT =====\n")
+    print(result["final_report"])            
 

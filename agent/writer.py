@@ -45,11 +45,19 @@ def writer_node(state: ResearchState):
         system_prompt=WRITER_PROMPT
     )
 
+    build_source = build_source_list(verified_sources)
+
     return {
-        "final_report": response
+        "final_report": response + build_source
     }
 
 
+def build_source_list(sources: list):
+    text = "\n\n## Sources\n"
+    for index, source in enumerate(sources, start=1):
+        text += f"[S{index}]{source["title"]} \n URL: {source["url"]} \n" 
+
+    return text    
 if __name__ == "__main__":
     sample_sources = [
         {

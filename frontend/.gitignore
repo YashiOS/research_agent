@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .vercel
+
+# local env files (may hold keys)
+.env.local
+*.local

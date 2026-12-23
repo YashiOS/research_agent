@@ -1,12 +1,21 @@
 // Thin client for the FastAPI backend in main.py.
 // Requests go to /api/* and are proxied by Vite to the backend (see vite.config.js).
+import { getAccessToken } from "./supabase.js";
+
 const BASE = import.meta.env.VITE_API_BASE || "/api";
+
+// Adds "Authorization: Bearer <token>" when logged in. The token is read from
+// supabase.auth.getSession() at request time, so it's always the current one.
+async function withAuth(headers = {}) {
+  const token = await getAccessToken();
+  return token ? { ...headers, Authorization: `Bearer ${token}` } : headers;
+}
 
 export const QUERY_MIN = 10;
 export const QUERY_MAX = 300;
 
 export async function checkHealth(signal) {
-  const res = await fetch(`${BASE}/health`, { signal });
+  const res = await fetch(`${BASE}/health`, { headers: await withAuth(), signal });
   if (!res.ok) throw new Error(`Health check failed (${res.status})`);
   return res.json();
 }
@@ -19,7 +28,7 @@ export async function runResearch(query, signal) {
   try {
     res = await fetch(`${BASE}/research`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: await withAuth({ "Content-Type": "application/json" }),
       body: JSON.stringify({ query }),
       signal,
     });

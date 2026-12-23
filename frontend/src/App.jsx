@@ -4,6 +4,7 @@ import Composer from "./components/Composer.jsx";
 import Pipeline from "./components/Pipeline.jsx";
 import Report from "./components/Report.jsx";
 import History from "./components/History.jsx";
+import AuthButton from "./components/AuthButton.jsx";
 
 const HISTORY_KEY = "ysgpt.history.v1";
 const HISTORY_LIMIT = 20;
@@ -173,6 +174,7 @@ export default function App() {
             </svg>
             History{history.length ? ` · ${history.length}` : ""}
           </button>
+          <AuthButton />
         </div>
       </header>
 

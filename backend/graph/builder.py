@@ -5,7 +5,7 @@ from agent.researcher import research_node
 from agent.validator import validator_node
 from agent.writer import writer_node
 
-def build_graph():
+def build_graph(checkpointer=None):
     graph = StateGraph(ResearchState)
 
     graph.add_node("planner", planner_node)
@@ -19,7 +19,7 @@ def build_graph():
     graph.add_edge("validator", "writer")
     graph.add_edge("writer", END)
 
-    return graph.compile()
+    return graph.compile(checkpointer=checkpointer)
 
 if __name__ == "__main__":
     app = build_graph()
